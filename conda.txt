@@ -1,4 +1,5 @@
 conda create -n paddleocr python=3.10
+conda activate paddleocr
 
 pip install paddlepaddle-gpu==3.3.0 -i https://www.paddlepaddle.org.cn/packages/stable/cu118/
 pip install paddleocr opencc-python-reimplemented
@@ -6,3 +7,7 @@ pip install paddleocr opencc-python-reimplemented
 conda install -n paddleocr ipykernel --update-deps --force-reinstall
 
 pip install fastapi uvicorn
+
+
+# 启动服务
+uvicorn ocr_server:app (--reload)

@@ -26,8 +26,6 @@ app = FastAPI(lifespan=lifespan)
 # 定义请求结构
 class OCRRequest(BaseModel):
     image_paths: list[str]
-    only_white_bg: bool = True
-    zh_texts: bool = True
 
 
 # 3. 提供一个内网调用的 API 接口
@@ -37,11 +35,10 @@ async def api_ocr(req: OCRRequest):
 
     global ocr_engine
 
+    # draw_data 不提供
     return process_image(
         ocr_engine,
         req.image_paths,
-        req.only_white_bg,
-        req.zh_texts,
     )
 
 
